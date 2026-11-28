@@ -59,6 +59,7 @@
 .nav-dropdown-menu a:hover{background:var(--gray-50);color:var(--primary)}
 .wa-float{position:fixed;bottom:24px;right:24px;z-index:999;width:56px;height:56px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;font-size:26px;color:#fff;box-shadow:0 4px 20px rgba(37,211,102,0.4);transition:all .3s;text-decoration:none}
 .wa-float:hover{transform:scale(1.1);box-shadow:0 6px 28px rgba(37,211,102,0.5)}
+.wa-float svg{width:26px;height:26px;display:block}
 .btt{position:fixed;bottom:96px;right:24px;z-index:999;width:40px;height:40px;border-radius:50%;background:var(--primary);color:#fff;border:none;cursor:pointer;font-size:18px;display:none;align-items:center;justify-content:center;box-shadow:var(--shadow-md);transition:all .3s}
 .btt.visible{display:flex}.btt:hover{background:var(--primary-light);transform:translateY(-3px)}
 footer{background:var(--dark);color:rgba(255,255,255,0.5);padding:60px 0 30px}
