@@ -115,6 +115,26 @@ document.addEventListener('DOMContentLoaded', () => {
   style.textContent = '.animate-in{opacity:1!important;transform:translateY(0)!important;}';
   document.head.appendChild(style);
 
+  // Floating WhatsApp button (B-style pill): append the "Chat with us" label.
+  // Labels live here (not in i18n.js) because the label span is injected by JS.
+  var WA_LABELS = {en:'Chat with us', zh:'联系我们', de:'Chatten Sie mit uns', es:'Chatea con nosotros', fr:'Discutez avec nous'};
+  function updateWaLabel(){
+    var lang = 'en';
+    try { if (typeof window.getSiteLang === 'function') lang = window.getSiteLang() || 'en'; } catch(e) {}
+    document.querySelectorAll('.wa-float .wa-label').forEach(function(sp){
+      sp.textContent = WA_LABELS[lang] || WA_LABELS.en;
+    });
+  }
+  document.querySelectorAll('.wa-float').forEach(function(btn){
+    if (btn.querySelector('.wa-label')) return;
+    var span = document.createElement('span');
+    span.className = 'wa-label';
+    span.textContent = WA_LABELS.en;
+    btn.appendChild(span);
+  });
+  updateWaLabel();
+  document.addEventListener('yuxin:i18n-change', updateWaLabel);
+
 });
 
 /* Certificates coverflow (About page) */
