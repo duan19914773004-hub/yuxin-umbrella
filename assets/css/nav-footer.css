@@ -79,12 +79,17 @@ footer ul a:hover{color:var(--accent)}
   .nav-dropdown.open .nav-dropdown-menu{display:block}
   .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .footer-grid .f-col{min-width:0}
+  /* 联系方式列窄屏独占整行 */
+  .footer-grid .f-col:nth-child(4){grid-column:1/-1}
 
   /* Language button mobile */
   .lang-trigger .lang-cur{display:none}
   .lang-trigger .arrow{margin-left:0}
   .lang-trigger{height:36px;padding:0 10px}
 }
+
+/* 联系方式每条保持单行（全宽度生效） */
+.footer-grid .f-col:nth-child(4) div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* Footer social icons */
 .social-row{display:flex;gap:12px;margin-top:18px}
