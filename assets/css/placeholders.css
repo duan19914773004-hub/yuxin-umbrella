@@ -1,0 +1,118 @@
+/* ── MATERIAL PLACEHOLDER BLOCKS ── */
+/* All placeholders use the same visual language — color-coded by media type.
+   When real assets arrive, replace the placeholder div with <img>/<video>/<a>.
+   Numbering is GLOBAL across all pages (IMG-01..N, VID-01..N, DOC-01..N).
+   To audit: grep -r "placeholder" *.html → count remaining blocks. */
+
+.mat-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border-style: dashed;
+  border-width: 2px;
+  border-radius: 8px;
+  padding: 12px 16px;
+  gap: 4px;
+  min-height: 80px;
+  cursor: default;
+  user-select: none;
+  position: relative;
+  overflow: hidden;
+}
+.mat-placeholder .mat-type {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.mat-placeholder .mat-num {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+.mat-placeholder .mat-desc {
+  font-size: 12px;
+  line-height: 1.5;
+  max-width: 280px;
+}
+.mat-placeholder .mat-size {
+  font-size: 11px;
+  font-weight: 600;
+}
+.mat-placeholder .mat-file {
+  font-size: 11px;
+  font-style: italic;
+  opacity: 0.85;
+}
+
+/* IMAGE placeholder — light blue */
+.mat-placeholder.img {
+  background: #e8f4fd;
+  border-color: #2563eb;
+  color: #1d4ed8;
+}
+.mat-placeholder.img .mat-type,
+.mat-placeholder.img .mat-num { color: #1d4ed8; }
+.mat-placeholder.img .mat-desc,
+.mat-placeholder.img .mat-size,
+.mat-placeholder.img .mat-file { color: #1e40af; }
+
+/* VIDEO placeholder — light purple */
+.mat-placeholder.vid {
+  background: #f3e8fd;
+  border-color: #7c3aed;
+  color: #5b21b6;
+}
+.mat-placeholder.vid .mat-type,
+.mat-placeholder.vid .mat-num { color: #5b21b6; }
+.mat-placeholder.vid .mat-desc,
+.mat-placeholder.vid .mat-size,
+.mat-placeholder.vid .mat-file { color: #4c1d95; }
+
+/* DOCUMENT placeholder — light orange */
+.mat-placeholder.doc {
+  background: #fef3e2;
+  border-color: #ea8800;
+  color: #b45309;
+}
+.mat-placeholder.doc .mat-type,
+.mat-placeholder.doc .mat-num { color: #b45309; }
+.mat-placeholder.doc .mat-desc,
+.mat-placeholder.doc .mat-size,
+.mat-placeholder.doc .mat-file { color: #92400e; }
+
+/* ── SIZING HELPERS (match real layout proportions) ── */
+.mat-placeholder.hero-img     { width: 100%; height: 360px; }
+.mat-placeholder.company-img  { width: 100%; height: 280px; }
+.mat-placeholder.collection-img { width: 100%; height: 180px; }
+.mat-placeholder.product-img  { width: 100%; height: 200px; }
+.mat-placeholder.blog-img     { width: 100%; height: 160px; }
+.mat-placeholder.team-photo   { width: 100%; height: 200px; }
+.mat-placeholder.factory-img  { width: 100%; height: 160px; }
+.mat-placeholder.cert-img     { width: 80px; height: 80px; border-radius: 50%; }
+.mat-placeholder.video-banner { width: 100%; height: 200px; }
+
+/* Make placeholder flex-fill its container when used as image replacement */
+.mat-placeholder.fill-parent {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: unset;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+/* Positioned frames so fill-parent placeholders stay inside their box */
+.ph-frame{position:relative;overflow:hidden;border-radius:8px}
+.ph-32{aspect-ratio:3/2}
+.ph-43{aspect-ratio:4/3}
+.ph-169{aspect-ratio:16/9}
+.process-card .ph-frame{margin-bottom:14px}
+
+/* Image hover zoom (site-wide) */
+.cat-prod-card,.product-card,.blog-card{transition:transform .3s ease,box-shadow .3s ease}
+.cat-prod-card:hover,.product-card:hover,.blog-card:hover{transform:translateY(-4px) scale(1.05);box-shadow:var(--shadow-md);z-index:3;position:relative}
+.ph-frame:not(.team-frame),.company-img{transition:transform .3s ease,box-shadow .3s ease}
+.ph-frame:not(.team-frame):hover,.company-img:hover{transform:translateY(-4px) scale(1.05);box-shadow:var(--shadow-md);z-index:3}

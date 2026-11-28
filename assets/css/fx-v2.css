@@ -1,0 +1,125 @@
+/* ================================================
+   YuXin FX v2 — 霓虹动效层（方案 v2 已确认）
+   A. Hero 雨滴+闪电+流光标题  B. 霓虹计数
+   C. 产品卡流光边框+3D        D. Marquee 横幅
+   E. 板块标题流光             F. CTA 粒子+磁吸
+   依赖：CSS 独立；JS 有元素存在性守卫；
+   尊重 prefers-reduced-motion；触屏自动降级
+   ================================================ */
+
+/* ---------- A. Hero 方案4：电影光束（光束+暗角+黑边+Ken Burns+字距入场） ---------- */
+.hero-carousel{overflow:hidden}
+.hero-carousel .fx-beam{position:absolute;inset:-30%;z-index:1;pointer-events:none;
+  background:linear-gradient(105deg,transparent 42%,rgba(255,244,214,.20) 50%,transparent 58%);
+  animation:fx-beamX 7s ease-in-out infinite}
+@keyframes fx-beamX{0%{transform:translateX(-45%)}55%,100%{transform:translateX(45%)}}
+.hero-carousel .fx-vig{position:absolute;inset:0;z-index:1;pointer-events:none;
+  box-shadow:inset 0 0 160px 50px rgba(5,12,26,.65)}
+.hero-carousel::after{content:'';position:absolute;left:0;right:0;bottom:0;height:30px;
+  background:#060b14;z-index:1;pointer-events:none}
+.hero-carousel .slide-content h2{
+  color:#fff;text-shadow:0 3px 22px rgba(5,12,26,.6);
+  animation:fx-track 1.6s cubic-bezier(.2,.9,.3,1) both;
+}
+@keyframes fx-track{from{letter-spacing:10px;opacity:0}to{letter-spacing:normal;opacity:1}}
+.hero-carousel .slide-content h2,
+.hero-carousel .slide-content p{text-shadow:0 2px 16px rgba(5,12,26,.55)}
+.hero-carousel .hero-carousel-slide img{animation:fx-kb 16s ease-in-out infinite alternate;will-change:transform}
+@keyframes fx-kb{from{transform:scale(1)}to{transform:scale(1.09)}}
+.hero-carousel .slide-btn{
+  background:linear-gradient(135deg,#FF2E4C,#FF7A00);color:#fff;font-weight:800;
+  box-shadow:0 0 22px rgba(255,60,60,.5),0 8px 24px rgba(255,120,20,.32);
+  transition:transform .2s,box-shadow .2s;position:relative;overflow:hidden;
+}
+.hero-carousel .slide-btn::after{
+  content:'';position:absolute;inset:0;border-radius:inherit;
+  background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.5) 50%,transparent 70%);
+  background-size:250% 100%;animation:fx-btnshine 3.4s linear infinite;
+}
+@keyframes fx-btnshine{from{background-position:120% 0}to{background-position:-120% 0}}
+.hero-carousel .slide-btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 0 36px rgba(255,60,60,.85),0 14px 34px rgba(255,120,20,.5)}
+@media (prefers-reduced-motion: reduce){
+  .hero-carousel .fx-beam,.hero-carousel .hero-carousel-slide img,.hero-carousel .slide-content h2{animation:none}
+}
+
+/* ---------- B. Stats 霓虹计数 ---------- */
+.stats .sn{
+  color:#fff;font-variant-numeric:tabular-nums;
+  text-shadow:0 0 22px rgba(0,229,255,.65),0 0 60px rgba(0,229,255,.22);
+  transition:text-shadow .3s;
+}
+.stats-grid > div:last-of-type .sn{
+  text-shadow:0 0 22px rgba(255,60,60,.7),0 0 60px rgba(255,140,40,.28);
+}
+.stats .sn .fx-count-done{letter-spacing:1px}
+
+/* ---------- C. 产品卡：流光边框 + 3D 倾斜 + 高光 ---------- */
+@property --fxa{syntax:'<angle>';inherits:false;initial-value:0deg}
+.prod-card,.cat-prod-card{position:relative;transform-style:preserve-3d;will-change:transform}
+.prod-card:hover,.cat-prod-card:hover{
+  border-color:transparent;
+  background:linear-gradient(#fff,#fff) padding-box,
+             conic-gradient(from var(--fxa),#FF2E4C,#FF7A00,#00E5FF,#B24BFF,#FF2E4C) border-box;
+  animation:fx-a-spin 3.2s linear infinite;
+}
+@keyframes fx-a-spin{to{--fxa:360deg}}
+.prod-card::after,.cat-prod-card::after{
+  content:'';position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;
+  background:radial-gradient(320px circle at var(--fxmx,50%) var(--fxmy,50%),rgba(255,180,80,.16),transparent 55%);
+  opacity:0;transition:opacity .3s;
+}
+.prod-card:hover::after,.cat-prod-card:hover::after{opacity:1}
+.prod-card:hover .prod-img img,.cat-prod-card:hover .cat-prod-img img{transform:scale(1.09)}
+.prod-img img,.cat-prod-img img{transition:transform .5s ease}
+.prod-grid,.cat-prod-grid{perspective:1100px}
+/* 交错入场（JS 加 .fx-pre / .fx-in） */
+.fx-pre{opacity:0;transform:translateY(34px)}
+.fx-in{opacity:1;transform:translateY(0);transition:opacity .65s cubic-bezier(.2,.9,.3,1),transform .65s cubic-bezier(.2,.9,.3,1)}
+
+/* ---------- D. Marquee 全球买家横幅 ---------- */
+.fx-mq{overflow:hidden;padding:18px 0;background:linear-gradient(90deg,rgba(255,46,76,.05),rgba(255,122,0,.06),rgba(0,229,255,.05));border-top:1px solid rgba(229,57,53,.12);border-bottom:1px solid rgba(229,57,53,.12)}
+.fx-mq-track{display:flex;align-items:center;gap:14px;width:max-content;animation:fx-marq 26s linear infinite;white-space:nowrap}
+.fx-mq:hover .fx-mq-track{animation-play-state:paused}
+@keyframes fx-marq{to{transform:translateX(-33.3333%)}}
+.fx-mqi{font-weight:800;font-size:16px;letter-spacing:1px;color:#1a3a5c;background:linear-gradient(90deg,#1a3a5c 30%,#E53935 55%,#FF7A00 75%,#1a3a5c 95%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:fx-sweep 6s linear infinite}
+.fx-mqd{color:rgba(229,57,53,.5);font-weight:800}
+
+/* ---------- E. 板块标题 v3（浅色主题适配，兼容 i18n 动态改写） ---------- */
+body{overflow-x:hidden}
+.fx-arm .sec-label{
+  display:inline-block;padding:6px 18px;border-radius:999px;
+  border:1px solid rgba(229,57,53,.45);background:rgba(229,57,53,.06);
+  color:var(--red);font-size:14px;letter-spacing:2px;
+  box-shadow:0 2px 10px rgba(229,57,53,.10);
+  opacity:0;transform:translateY(16px);transition:all .55s .1s cubic-bezier(.2,1.1,.3,1);
+}
+.fx-arm.fx-go .sec-label{opacity:1;transform:none}
+.fx-arm .sec-title{position:relative;opacity:0;transform:translateY(26px) scale(.96);transition:all .75s .25s cubic-bezier(.2,1.25,.3,1);
+  background:linear-gradient(90deg,#1a3a5c 20%,#E53935 45%,#FF7A00 65%,#1a3a5c 90%);background-size:220% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:fx-sweep 6s linear infinite}
+.fx-arm.fx-go .sec-title{opacity:1;transform:none}
+.fx-arm .sec-title::after{content:'';display:block;width:0;height:3px;margin:14px 0 0;border-radius:2px;background:linear-gradient(90deg,transparent,#E53935,#FF7A00,transparent);box-shadow:0 0 14px rgba(255,122,0,.45);transition:width .9s .5s cubic-bezier(.2,.9,.3,1)}
+.sec-center .sec-title::after{margin-left:auto;margin-right:auto}
+.fx-arm.fx-go .sec-title::after{width:230px}
+.fx-ghost{position:absolute;top:50%;left:50%;transform:translate(-50%,-52%);z-index:0;font-family:var(--font-display,serif);font-weight:800;font-size:clamp(56px,9vw,104px);letter-spacing:4px;color:transparent;-webkit-text-stroke:1px rgba(26,58,92,.12);white-space:nowrap;pointer-events:none;opacity:0;transition:opacity 1.4s ease;animation:fx-ghostdrift 9s ease-in-out infinite alternate}
+@keyframes fx-ghostdrift{from{margin-left:-24px}to{margin-left:24px}}
+.fx-go .fx-ghost{opacity:1}
+@media(max-width:700px){.fx-ghost{display:none}.fx-arm .sec-title{animation:none;background:none;-webkit-text-stroke:0;color:#1a3a5c}}
+
+/* ---------- F. CTA 粒子 + 流动渐变 + 磁吸 ---------- */
+.cta-section,.cat-cta{position:relative;overflow:hidden;
+  background:radial-gradient(80% 130% at 12% 100%,rgba(178,75,255,.30),transparent 55%),
+             radial-gradient(80% 130% at 88% 0%,rgba(255,122,0,.35),transparent 55%),
+             linear-gradient(120deg,#B71C1C,#E53935,#FF7A00,#E53935,#B71C1C);
+  background-size:100% 100%,100% 100%,300% 300%;animation:fx-ctaflow 9s linear infinite}
+.cat-cta{background:radial-gradient(80% 130% at 12% 100%,rgba(178,75,255,.28),transparent 55%),
+             radial-gradient(80% 130% at 88% 0%,rgba(0,229,255,.30),transparent 55%),
+             linear-gradient(120deg,#0d2b4d,#1a3a5c,#0B57A4,#1a3a5c,#0d2b4d);
+  background-size:100% 100%,100% 100%,300% 300%}
+@keyframes fx-ctaflow{0%{background-position:0 0,0 0,0% 50%}50%{background-position:0 0,0 0,100% 50%}100%{background-position:0 0,0 0,0% 50%}}
+.cta-section::before,.cat-cta::before{content:'';position:absolute;top:0;left:-80%;width:55%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.20),transparent);animation:fx-ctashine 4.2s ease-in-out infinite;pointer-events:none}
+@keyframes fx-ctashine{0%{left:-80%}55%{left:130%}100%{left:130%}}
+.fx-dot{position:absolute;bottom:-12px;width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.6);pointer-events:none;filter:blur(.4px)}
+@keyframes fx-cta-rise{from{transform:translateY(0);opacity:.85}to{transform:translateY(-460px);opacity:0}}
+.cta-section .btn,.cat-cta .btn{transition:transform .15s ease-out}
+.cta-section .btn:hover,.cat-cta .btn:hover{box-shadow:0 0 28px rgba(255,255,255,.45)}
