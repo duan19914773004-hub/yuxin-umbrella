@@ -115,13 +115,35 @@ footer ul a:hover{color:var(--accent)}
 @media (max-width:1440px){.nav-links{gap:12px}}
 
 
-/* 2026-11-27: use hamburger nav from 1241px down so 1024/853 CSS-px (125%/150% zoom) fit */
-@media (max-width:1241px){
+/* 2026-11-28: hamburger only below 951px; 951-1241px uses compact full nav so mid-size devices get the same desktop navbar */
+@media (max-width:950px){
   .mobile-toggle{display:flex}
+  .nav-logo img{height:40px!important;width:auto!important}
+  .nav-logo span{font-size:13px!important;letter-spacing:1px!important}
   .nav-links{position:fixed;top:78px;left:0;right:0;background:var(--white);flex-direction:column;padding:24px;gap:16px;box-shadow:var(--shadow-lg);transform:translateY(-150%);transition:all .3s}
   .nav-links.open{transform:translateY(0)}
   .nav-dropdown-menu{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;border:none;padding-left:16px;display:none}
   .nav-dropdown.open .nav-dropdown-menu{display:block}
-  .nav-search-box{width:100%;flex:1}
+  .nav-search{flex:1;min-width:0;margin:0 10px}
+  .nav-search-box{width:100%}
   .nav-search-box:focus-within{width:100%}
+  .nav-search-results{width:auto;left:0;right:0;max-width:100vw}
+}
+
+/* 951-1241px: compact desktop nav (full links, icon-only search) */
+@media (min-width:951px) and (max-width:1241px){
+  .nav-logo img{height:42px}
+  .nav-logo span{font-size:14px!important;letter-spacing:1px!important}
+  .nav-links{gap:8px}
+  .nav-links a{font-size:13px}
+  .nav-dropdown-toggle{font-size:13px}
+  .nav-cta{padding:9px 15px!important;font-size:12.5px!important}
+  .nav-search-box{width:42px;padding:0 8px}
+  .nav-search-box .nav-search-input{width:0;padding:0;border:none;background:transparent}
+  /* focus: input drops down as overlay, no layout squeeze */
+  .nav-search-box:focus-within{position:relative;z-index:600;width:42px}
+  .nav-search-box:focus-within .nav-search-input{position:absolute;top:48px;right:0;width:260px;height:42px;background:#fff;background-image:linear-gradient(#fff,#fff),linear-gradient(90deg,#E53935,#FF8A00);background-origin:padding-box,border-box;background-clip:padding-box,border-box;border-radius:999px;padding:0 14px;box-shadow:0 8px 24px rgba(0,0,0,.12);outline:none}
+  .nav-search:focus-within .nav-search-results{top:calc(100% + 56px)}
+  .nav-search-box .nsb-mag{flex-shrink:0}
+  .lang-trigger{padding:0 9px;font-size:13px;height:38px}
 }
