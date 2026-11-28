@@ -102,6 +102,7 @@ body{overflow-x:hidden}
 .sec-center .sec-title::after{margin-left:auto;margin-right:auto}
 .fx-arm.fx-go .sec-title::after{width:230px}
 .fx-ghost{position:absolute;top:50%;left:50%;transform:translate(-50%,-52%);z-index:0;font-family:var(--font-display,serif);font-weight:800;font-size:clamp(56px,9vw,104px);letter-spacing:4px;color:transparent;-webkit-text-stroke:1px rgba(26,58,92,.12);white-space:nowrap;pointer-events:none;opacity:0;transition:opacity 1.4s ease;animation:fx-ghostdrift 9s ease-in-out infinite alternate}
+.sec-center{overflow:hidden}
 @keyframes fx-ghostdrift{from{margin-left:-24px}to{margin-left:24px}}
 .fx-go .fx-ghost{opacity:1}
 @media(max-width:700px){.fx-ghost{display:none}.fx-arm .sec-title{animation:none;background:none;-webkit-text-stroke:0;color:#1a3a5c}}
