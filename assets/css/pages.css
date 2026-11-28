@@ -121,7 +121,7 @@
 .about-sec-p{font-size:15px;color:var(--gray-600);line-height:1.8;max-width:760px;margin-bottom:28px}
 .about-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .cert-flow{position:relative;max-width:960px;margin:0 auto;padding:0 56px}
-.cert-stage{position:relative;height:350px}
+.cert-stage{position:relative;height:350px;overflow:hidden}
 .cert-slide{position:absolute;left:50%;top:50%;width:230px;aspect-ratio:3/4;transform:translate(-50%,-50%) scale(.5);opacity:0;z-index:1;pointer-events:none;cursor:pointer;border-radius:10px;overflow:hidden;transition:transform .45s ease,opacity .45s ease}
 .cert-slide[data-pos="0"]{transform:translate(-50%,-50%) scale(1);opacity:1;z-index:6;pointer-events:auto;box-shadow:var(--shadow-md)}
 .cert-slide[data-pos="1"]{transform:translate(calc(-50% + 238px),-50%) scale(.78);opacity:.9;z-index:5;pointer-events:auto}

@@ -77,7 +77,8 @@ footer ul a:hover{color:var(--accent)}
   .nav-links.open{transform:translateY(0)}
   .nav-dropdown-menu{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;border:none;padding-left:16px;display:none}
   .nav-dropdown.open .nav-dropdown-menu{display:block}
-  .footer-grid{grid-template-columns:1fr 1fr}
+  .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .footer-grid .f-col{min-width:0}
 
   /* Language button mobile */
   .lang-trigger .lang-cur{display:none}
