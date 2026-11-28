@@ -1,12 +1,12 @@
 /* Blog redesign — C · 极简留白 (2026-11-28)
    Ivory background, oversized serif titles, hairline rules, black + brand red.
    Scoped to body.blog-lux so no other page is affected. */
-body.blog-lux { background:#faf8f5; }
-body.blog-lux .section { background:#faf8f5; }
+body.blog-lux { background:#f8f9fc; }
+body.blog-lux .section { background:#f8f9fc; }
 
 /* Page hero: ivory, huge serif title, red eyebrow, thin rule */
-body.blog-lux .page-hero { background:#faf8f5; padding:110px 0 0; }
-body.blog-lux .page-hero .w { border-bottom:1px solid #ddd5c8; padding-bottom:48px; }
+body.blog-lux .page-hero { background:#f8f9fc; padding:110px 0 0; }
+body.blog-lux .page-hero .w { border-bottom:1px solid #e8edf5; padding-bottom:48px; }
 body.blog-lux .lux-eyebrow { font-size:11px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:#e8382f; }
 body.blog-lux .page-hero h1 { font-family:'Playfair Display',Georgia,serif; font-size:clamp(40px,5vw,64px); font-weight:800; color:#111; line-height:1.08; letter-spacing:-0.5px; margin:20px 0 16px; }
 body.blog-lux .page-hero p { color:#6a6a6a; font-size:16px; max-width:640px; }
@@ -15,9 +15,9 @@ body.blog-lux .page-hero p { color:#6a6a6a; font-size:16px; max-width:640px; }
 body.blog-lux .blog-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:32px; }
 
 /* Cards: white, hairline border, vertical layout */
-body.blog-lux .blog-card { display:grid; grid-template-rows:190px auto auto auto auto; background:#fff; border:1px solid #e5ded2; border-radius:0; overflow:hidden; transition:border-color .3s, box-shadow .3s; }
+body.blog-lux .blog-card { display:grid; grid-template-rows:190px auto auto auto auto; background:#fff; border:1px solid #e8edf5; border-radius:0; overflow:hidden; transition:border-color .3s, box-shadow .3s; }
 body.blog-lux .blog-card:hover { border-color:#111; box-shadow:0 12px 32px rgba(0,0,0,0.08); }
-body.blog-lux .blog-card .blog-img { width:100%; height:190px; position:relative; overflow:hidden; background:#f0ede8; }
+body.blog-lux .blog-card .blog-img { width:100%; height:190px; position:relative; overflow:hidden; background:#f0f4f8; }
 body.blog-lux .blog-card .blog-img img { transition:transform .5s ease; }
 body.blog-lux .blog-card:hover .blog-img img { transform:scale(1.05); }
 body.blog-lux .blog-card .blog-meta { padding:26px 24px 0; font-size:11px; color:#999; letter-spacing:1px; }
